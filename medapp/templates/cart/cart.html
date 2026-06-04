@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <h3>Your Cart</h3>
+
+    {% for item in items %}
+
+        <div class="card mb-3 p-3">
+
+            <div class="d-flex justify-content-between">
+
+                <div>
+                    <h5>{{ item.product.name }}</h5>
+                    <p>₦{{ item.product.price }}</p>
+                </div>
+
+                <div>
+                    <form method="POST" action="{% url 'update_cart' item.id %}">
+                        {% csrf_token %}
+
+                        <button name="action" value="decrease">-</button>
+                        {{ item.quantity }}
+                        <button name="action" value="increase">+</button>
+                    </form>
+                </div>
+
+                <div>
+                    <a href="{% url 'remove_from_cart' item.id %}"
+                       class="btn btn-danger btn-sm">
+                        Remove
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <p>Your cart is empty</p>
+
+    {% endfor %}
+
+    <h4>Total: ₦{{ total }}</h4>
+
+    <a href="{% url 'checkout' %}" class="btn btn-primary">
+        Checkout
+    </a>
+
+</div>
+
+{% endblock %}

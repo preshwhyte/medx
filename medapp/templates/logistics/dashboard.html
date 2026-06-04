@@ -1,0 +1,147 @@
+{% extends 'logistics/base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">Logistics Dashboard</h2>
+
+<div class="row g-4 mb-5">
+
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <h6>Total Deliveries</h6>
+                <h2>{{ total_deliveries }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <h6>Pending</h6>
+                <h2>{{ pending_deliveries }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <h6>In Transit</h6>
+                <h2>{{ in_transit_deliveries }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <h6>Delivered</h6>
+                <h2>{{ delivered_deliveries }}</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<div class="card border-0 shadow-sm">
+
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+
+        <h5 class="mb-0">Recent Deliveries</h5>
+
+        <a href="{% url 'delivery_list' %}" class="btn btn-dark btn-sm">
+            View All
+        </a>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table table-hover align-middle mb-0">
+
+            <thead>
+                <tr>
+                    <th>Tracking No</th>
+                    <th>Order</th>
+                    <th>Customer</th>
+                    <th>Status</th>
+                    <th>Rider</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for delivery in deliveries %}
+
+                <tr>
+
+                    <td>{{ delivery.tracking_number }}</td>
+
+                    <td>{{ delivery.order.order_number }}</td>
+
+                    <td>{{ delivery.order.full_name }}</td>
+
+                    <td>
+
+                        {% if delivery.status == 'pending' %}
+                            <span class="badge bg-warning">
+                                Pending
+                            </span>
+
+                        {% elif delivery.status == 'picked_up' %}
+                            <span class="badge bg-info">
+                                Picked Up
+                            </span>
+
+                        {% elif delivery.status == 'in_transit' %}
+                            <span class="badge bg-primary">
+                                In Transit
+                            </span>
+
+                        {% elif delivery.status == 'delivered' %}
+                            <span class="badge bg-success">
+                                Delivered
+                            </span>
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+                        {{ delivery.rider.username|default:'Not Assigned' }}
+                    </td>
+
+                    <td>
+
+                        <a href="{% url 'delivery_detail' delivery.tracking_number %}"
+                           class="btn btn-sm btn-dark">
+                            View
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="6" class="text-center py-4">
+                        No deliveries found
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

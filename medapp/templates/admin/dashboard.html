@@ -1,0 +1,147 @@
+{% extends "admin_base.html" %}
+{% load static %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+
+<!-- TOP HEADER -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h3 class="mb-0">Dashboard Overview</h3>
+
+    <div>
+        <i class="bi bi-bell me-3 fs-5"></i>
+        <i class="bi bi-person-circle fs-5"></i>
+    </div>
+
+</div>
+
+<!-- KPI CARDS -->
+<div class="row g-3">
+
+    <div class="col-md-3">
+        <div class="card p-3 bg-primary text-white">
+            <h6>Total Users</h6>
+            <h3>{{ total_users }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3 bg-success text-white">
+            <h6>Total Vendors</h6>
+            <h3>{{ total_vendors }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3 bg-warning text-dark">
+            <h6>Total Products</h6>
+            <h3>{{ total_products }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3 bg-danger text-white">
+            <h6>Total Orders</h6>
+            <h3>{{ total_orders }}</h3>
+        </div>
+    </div>
+
+</div>
+
+<!-- ORDER STATUS -->
+<div class="row mt-4 g-3">
+
+    <div class="col-md-4">
+        <div class="card p-3">
+            <h6>Pending Orders</h6>
+            <h3>{{ pending_orders }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-3">
+            <h6>Processing Orders</h6>
+            <h3>{{ processing_orders }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-3">
+            <h6>Delivered Orders</h6>
+            <h3>{{ delivered_orders }}</h3>
+        </div>
+    </div>
+
+</div>
+
+<!-- RECENT ORDERS -->
+<div class="mt-5">
+
+    <h5 class="mb-3">Recent Orders</h5>
+
+    <div class="card p-3">
+
+        <table class="table table-hover mb-0">
+
+            <thead>
+                <tr>
+                    <th>Order No</th>
+                    <th>User</th>
+                    <th>Status</th>
+                    <th>Amount</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for order in recent_orders %}
+                <tr>
+                    <td>{{ order.order_number }}</td>
+                    <td>{{ order.user.username }}</td>
+                    <td><span class="badge bg-info">{{ order.status }}</span></td>
+                    <td>₦{{ order.total_amount }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<!-- LOW STOCK -->
+<div class="mt-5">
+
+    <h5 class="mb-3">Low Stock Products</h5>
+
+    <div class="card p-3">
+
+        <table class="table table-danger table-hover mb-0">
+
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Stock</th>
+                    <th>Vendor</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for product in low_stock_products %}
+                <tr>
+                    <td>{{ product.name }}</td>
+                    <td>{{ product.stock_quantity }}</td>
+                    <td>{{ product.vendor.business_name }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

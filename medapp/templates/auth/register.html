@@ -1,0 +1,260 @@
+{% extends 'base.html' %}
+
+{% block extra_css %}
+<style>
+
+/* =========================================
+   REGISTER PAGE
+========================================= */
+
+.register-page{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    overflow:hidden;
+    padding:40px 15px;
+}
+
+/* Background Image */
+.register-page::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:url('https://images.unsplash.com/photo-1556740749-887f6717d7e4')
+    center center/cover no-repeat;
+    transform:scale(1.05);
+    filter:blur(3px);
+}
+
+/* Dark Overlay */
+.register-page::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(13,110,253,.75),
+            rgba(25,135,84,.70)
+        );
+}
+
+/* =========================================
+   CARD
+========================================= */
+
+.register-card{
+    position:relative;
+    z-index:2;
+    width:100%;
+    max-width:650px;
+
+    background:rgba(255,255,255,.96);
+    backdrop-filter:blur(25px);
+
+    border-radius:30px;
+    padding:45px;
+
+    box-shadow:
+        0 25px 60px rgba(0,0,0,.25);
+
+    animation:fadeUp .8s ease;
+}
+
+/* Logo Circle */
+
+.brand-icon{
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    margin:auto;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:
+        linear-gradient(
+            135deg,
+            #0d6efd,
+            #198754
+        );
+
+    color:#fff;
+    font-size:32px;
+    margin-bottom:20px;
+}
+
+/* Heading */
+
+.register-title{
+    font-size:32px;
+    font-weight:800;
+    text-align:center;
+    margin-bottom:8px;
+}
+
+.register-subtitle{
+    text-align:center;
+    color:#6c757d;
+    margin-bottom:35px;
+}
+
+/* =========================================
+   FORM
+========================================= */
+
+.form-group{
+    margin-bottom:22px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+    color:#212529;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+    width:100%;
+    border:1px solid #dcdcdc;
+    border-radius:15px;
+    padding:14px 16px;
+    transition:.3s;
+    font-size:15px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{
+    border-color:#0d6efd;
+    outline:none;
+    box-shadow:
+        0 0 0 4px rgba(13,110,253,.12);
+}
+
+/* =========================================
+   BUTTON
+========================================= */
+
+.register-btn{
+    width:100%;
+    border:none;
+
+    padding:15px;
+    border-radius:15px;
+
+    font-weight:700;
+    font-size:16px;
+
+    color:#fff;
+
+    background:
+        linear-gradient(
+            135deg,
+            #0d6efd,
+            #198754
+        );
+
+    transition:.3s;
+}
+
+.register-btn:hover{
+    transform:translateY(-3px);
+
+    box-shadow:
+        0 15px 35px rgba(0,0,0,.25);
+}
+
+/* Footer */
+
+.login-link{
+    text-align:center;
+    margin-top:25px;
+}
+
+.login-link a{
+    text-decoration:none;
+    font-weight:600;
+}
+
+/* Animation */
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="register-page">
+
+    <div class="register-card">
+
+        <div class="brand-icon">
+            🛒
+        </div>
+
+        <h2 class="register-title">
+            Create Account
+        </h2>
+
+        <p class="register-subtitle">
+            Join our marketplace and start shopping today
+        </p>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            {% for field in form %}
+
+                <div class="form-group">
+
+                    <label>
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.errors %}
+                        <div class="text-danger small mt-2">
+                            {{ field.errors|striptags }}
+                        </div>
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+            <button type="submit" class="register-btn">
+                Create Account
+            </button>
+
+        </form>
+
+        <div class="login-link">
+            Already have an account?
+            <a href="{% url 'login' %}">
+                Sign In
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

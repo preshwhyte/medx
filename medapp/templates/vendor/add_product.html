@@ -1,0 +1,152 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">Add Product</h2>
+
+        <a href="{% url 'vendor_products' %}" class="btn btn-outline-secondary btn-sm">
+            ← Back to Products
+        </a>
+    </div>
+
+    <!-- FORM CARD -->
+    <div class="card shadow-sm border-0">
+
+        <div class="card-body">
+
+            <form method="POST" enctype="multipart/form-data">
+
+                {% csrf_token %}
+
+                <!-- ERROR DISPLAY -->
+                {% if form.errors %}
+                <div class="alert alert-danger">
+                    <strong>Please fix the following errors:</strong>
+                    {{ form.errors }}
+                </div>
+                {% endif %}
+
+                <!-- PRODUCT DETAILS -->
+                <h5 class="mb-3 text-primary">Product Details</h5>
+
+                <div class="mb-3">
+                    {{ form.category.label_tag }}
+                    {{ form.category }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.brand.label_tag }}
+                    {{ form.brand }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.name.label_tag }}
+                    {{ form.name }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.product_type.label_tag }}
+                    {{ form.product_type }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.description.label_tag }}
+                    {{ form.description }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.specifications.label_tag }}
+                    {{ form.specifications }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.price.label_tag }}
+                    {{ form.price }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.discount_price.label_tag }}
+                    {{ form.discount_price }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.stock_quantity.label_tag }}
+                    {{ form.stock_quantity }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.sku.label_tag }}
+                    {{ form.sku }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.batch_number.label_tag }}
+                    {{ form.batch_number }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.expiry_date.label_tag }}
+                    {{ form.expiry_date }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.requires_prescription.label_tag }}
+                    {{ form.requires_prescription }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.is_available.label_tag }}
+                    {{ form.is_available }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.is_featured.label_tag }}
+                    {{ form.is_featured }}
+                </div>
+
+                <hr class="my-4">
+
+                <!-- IMAGE UPLOAD SECTION -->
+                <h5 class="mb-3 text-primary">Product Images</h5>
+
+                <div class="mb-3">
+                    <label class="form-label">Upload Images</label>
+
+                    <input type="file"
+                           name="images"
+                           multiple
+                           class="form-control">
+
+                    <small class="text-muted">
+                        You can upload multiple images. First image will be used as main display image.
+                    </small>
+                </div>
+
+                <hr class="my-4">
+
+                <!-- ACTION BUTTONS -->
+                <div class="d-flex gap-2">
+
+                    <button type="submit" class="btn btn-success px-4">
+                        Save Product
+                    </button>
+
+                    <a href="{% url 'vendor_products' %}" class="btn btn-secondary px-4">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

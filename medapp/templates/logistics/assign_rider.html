@@ -1,0 +1,47 @@
+{% extends 'logistics/base.html' %}
+
+{% block title %}Assign Rider{% endblock %}
+
+{% block content %}
+
+<div class="card border-0 shadow-sm col-md-6 mx-auto">
+
+    <div class="card-body p-4">
+
+        <h3 class="mb-4">Assign Rider</h3>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="mb-3">
+
+                <label class="form-label">Select Rider</label>
+
+                <select name="rider" class="form-select" required>
+
+                    <option value="">Choose Rider</option>
+
+                    {% for rider in riders %}
+
+                    <option value="{{ rider.id }}">
+                        {{ rider.username }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <button type="submit" class="btn btn-dark w-100">
+                Assign Rider
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

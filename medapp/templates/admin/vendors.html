@@ -1,0 +1,103 @@
+{% extends "admin_base.html" %}
+
+{% block title %}Vendors - Admin{% endblock %}
+
+{% block content %}
+
+<h3 class="mb-3">Vendor Management</h3>
+
+<!-- SEARCH -->
+<form method="GET" class="row g-2 mb-4">
+
+    <div class="col-md-6">
+        <input type="text" name="q" value="{{ query }}" class="form-control" placeholder="Search vendors by name or username...">
+    </div>
+
+    <div class="col-md-2">
+        <button class="btn btn-primary w-100">Search</button>
+    </div>
+
+</form>
+
+<!-- STATS -->
+<div class="row mb-4">
+
+    <div class="col-md-4">
+        <div class="card p-3 bg-primary text-white">
+            <h6>Total Vendors</h6>
+            <h3>{{ total_vendors }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-3 bg-success text-white">
+            <h6>Active Vendors</h6>
+            <h3>{{ active_vendors }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-3 bg-warning text-dark">
+            <h6>Total Products</h6>
+            <h3>{{ total_products }}</h3>
+        </div>
+    </div>
+
+</div>
+
+<!-- TABLE -->
+<div class="card p-3">
+
+    <table class="table table-hover">
+
+        <thead class="table-dark">
+            <tr>
+                <th>Business Name</th>
+                <th>User</th>
+                <th>Products</th>
+                <th>Status</th>
+                <th>Date Joined</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for vendor in vendors %}
+            <tr>
+
+                <td>
+                    <strong>{{ vendor.business_name }}</strong>
+                </td>
+
+                <td>{{ vendor.user.username }}</td>
+
+                <td>
+                    <span class="badge bg-info">
+                        {{ vendor.product_count }}
+                    </span>
+                </td>
+
+                <td>
+                    {% if vendor.user.is_active %}
+                        <span class="badge bg-success">Active</span>
+                    {% else %}
+                        <span class="badge bg-danger">Suspended</span>
+                    {% endif %}
+                </td>
+
+                <td>{{ vendor.created_at }}</td>
+
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" class="text-center text-muted">No vendors found</td>
+            </tr>
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

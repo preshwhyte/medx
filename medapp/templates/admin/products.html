@@ -1,0 +1,134 @@
+{% extends "admin_base.html" %}
+
+{% block title %}Products - Admin{% endblock %}
+
+{% block content %}
+
+<h3 class="mb-3">Product Management</h3>
+
+<!-- FILTER -->
+<form method="GET" class="row g-2 mb-4">
+
+    <div class="col-md-5">
+        <input type="text" name="q" value="{{ query }}" class="form-control" placeholder="Search products...">
+    </div>
+
+    <div class="col-md-3">
+        <select name="status" class="form-control">
+            <option value="">All Products</option>
+            <option value="low_stock" {% if status == "low_stock" %}selected{% endif %}>Low Stock</option>
+            <option value="out_of_stock" {% if status == "out_of_stock" %}selected{% endif %}>Out of Stock</option>
+        </select>
+    </div>
+
+    <div class="col-md-2">
+        <select name="vendor" class="form-control">
+            <option value="">All Vendors</option>
+            {% for v in vendors %}
+                <option value="{{ v.id }}" {% if vendor_id == v.id|stringformat:"s" %}selected{% endif %}>
+                    {{ v.business_name }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="col-md-2">
+        <button class="btn btn-primary w-100">Filter</button>
+    </div>
+
+</form>
+
+<!-- STATS -->
+<div class="row mb-4">
+
+    <div class="col-md-3">
+        <div class="card p-3 bg-primary text-white">
+            <h6>Total Products</h6>
+            <h3>{{ total_products }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3 bg-warning text-dark">
+            <h6>Low Stock</h6>
+            <h3>{{ low_stock }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3 bg-danger text-white">
+            <h6>Out of Stock</h6>
+            <h3>{{ out_of_stock }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3 bg-success text-white">
+            <h6>Active Products</h6>
+            <h3>{{ active_products }}</h3>
+        </div>
+    </div>
+
+</div>
+
+<!-- TABLE -->
+<div class="card p-3">
+
+    <table class="table table-hover">
+
+        <thead class="table-dark">
+            <tr>
+                <th>Product</th>
+                <th>Vendor</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Status</th>
+                <th>Created</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for product in products %}
+            <tr>
+
+                <td>
+                    <strong>{{ product.name }}</strong>
+                </td>
+
+                <td>{{ product.vendor.business_name }}</td>
+
+                <td>₦{{ product.price }}</td>
+
+                <td>
+                    {% if product.stock_quantity <= 5 %}
+                        <span class="badge bg-danger">{{ product.stock_quantity }}</span>
+                    {% else %}
+                        <span class="badge bg-success">{{ product.stock_quantity }}</span>
+                    {% endif %}
+                </td>
+
+                <td>
+                    {% if product.is_available %}
+                        <span class="badge bg-success">Active</span>
+                    {% else %}
+                        <span class="badge bg-secondary">Disabled</span>
+                    {% endif %}
+                </td>
+
+                <td>{{ product.created_at }}</td>
+
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" class="text-center text-muted">No products found</td>
+            </tr>
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

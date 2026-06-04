@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>Add Shipping Address</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <input type="text" name="full_name" class="form-control mb-2" placeholder="Full Name">
+
+        <input type="text" name="phone" class="form-control mb-2" placeholder="Phone">
+
+        <textarea name="address" class="form-control mb-2" placeholder="Address"></textarea>
+
+        <input type="text" name="city" class="form-control mb-2" placeholder="City">
+
+        <input type="text" name="state" class="form-control mb-2" placeholder="State">
+
+        <input type="text" name="country" class="form-control mb-2" placeholder="Country">
+
+        <button class="btn btn-success">
+            Save Address
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

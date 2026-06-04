@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-3">Edit Product: {{ product.name }}</h2>
+
+    <div class="row">
+
+        <!-- FORM SECTION -->
+        <div class="col-md-8">
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+
+                    <form method="POST" enctype="multipart/form-data">
+
+                        {% csrf_token %}
+
+                        {{ form.as_p }}
+
+                        <hr>
+
+                        <!-- NEW IMAGES -->
+                        <div class="mb-3">
+                            <label class="form-label">Add New Images</label>
+                            <input type="file" name="images" multiple class="form-control">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            Update Product
+                        </button>
+
+                        <a href="{% url 'vendor_products' %}" class="btn btn-secondary">
+                            Cancel
+                        </a>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- IMAGE PREVIEW SECTION -->
+        <div class="col-md-4">
+
+            <div class="card shadow-sm">
+
+                <div class="card-header">
+                    Product Images
+                </div>
+
+                <div class="card-body">
+
+                    {% for img in product.images.all %}
+
+                        <img src="{{ img.image.url }}"
+                             class="img-fluid mb-2 rounded"
+                             style="height: 120px; object-fit: cover;">
+
+                    {% empty %}
+
+                        <p class="text-muted">No images uploaded</p>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

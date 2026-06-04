@@ -1,0 +1,528 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Home | MediBridge Africa{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero-section py-5 bg-light">
+    <div class="container">
+        <div class="row align-items-center">
+
+            <div class="col-lg-6">
+
+                <span class="badge bg-primary mb-3">
+                    Trusted Medical Marketplace
+                </span>
+
+                <h1 class="display-4 fw-bold mb-3">
+                    Africa's Leading Medical Supply Marketplace
+                </h1>
+
+                <p class="lead text-muted mb-4">
+                    Buy laboratory reagents, pharmaceuticals,
+                    diagnostics, medical equipment and consumables
+                    from verified vendors.
+                </p>
+
+                <form method="GET"
+                      action="{% url 'product_list' %}"
+                      class="mb-4">
+
+                    <div class="input-group input-group-lg">
+
+                        <input type="search"
+                               name="q"
+                               class="form-control"
+                               placeholder="Search products, brands, categories...">
+
+                        <button class="btn btn-primary">
+                            Search
+                        </button>
+
+                    </div>
+
+                </form>
+
+                <a href="{% url 'product_list' %}"
+                   class="btn btn-primary btn-lg me-2">
+
+                    Shop Now
+
+                </a>
+
+                <a href="{% url 'register' %}"
+                   class="btn btn-outline-primary btn-lg">
+
+                    Become a Vendor
+
+                </a>
+
+            </div>
+
+<div class="col-lg-6">
+
+    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+
+        <div class="carousel-inner rounded-3">
+
+            <div class="carousel-item active">
+                <img src="{% static 'images/hero-medical.png' %}" class="d-block w-100">
+            </div>
+
+            <div class="carousel-item">
+                <img src="{% static 'images/hero-medical2.png' %}" class="d-block w-100">
+            </div>
+
+            <div class="carousel-item">
+                <img src="{% static 'images/hero-medical3.jpg' %}" class="d-block w-100">
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+        </div>
+    </div>
+</section>
+
+
+
+<!-- 🔥 TEMPORARY AD BANNER (BEST POSITION) -->
+<!-- <section class="container my-4">
+
+    <div id="adCarousel"
+         class="carousel slide rounded-3 overflow-hidden"
+         data-bs-ride="carousel"
+         data-bs-interval="3000">
+
+        <div class="carousel-inner">
+
+            <div class="carousel-item active">
+                <a href="https://your-link-1.com">
+                    <img src="https://res.cloudinary.com/deeoaqzok/image/upload/v1780301287/ymlsf-june_bbcil7.jpg"
+                         class="d-block w-100"
+                         style="max-height: 320px; object-fit: cover;"
+                         alt="Ad 1">
+                </a>
+            </div>
+
+            <div class="carousel-item">
+                <a href="https://your-link-2.com">
+                    <img src="https://res.cloudinary.com/deeoaqzok/image/upload/v1777593216/ymlsf-may_yzj9of.jpg"
+                         class="d-block w-100"
+                         style="max-height: 320px; object-fit: cover;"
+                         alt="Ad 2">
+                </a>
+            </div>
+
+            <div class="carousel-item">
+                <a href="https://images.unsplash.com/photo-1587854692152-cbe660dbde88">
+                    <img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=1600&q=80"
+                         class="d-block w-100"
+                         style="max-height: 320px; object-fit: cover;"
+                         alt="Ad 3">
+                </a>
+            </div>
+
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#adCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+
+        <button class="carousel-control-next" type="button" data-bs-target="#adCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+
+    </div>
+
+</section> -->
+
+
+
+
+
+<!-- TRUST STATS -->
+<section class="py-4 bg-white border-top border-bottom">
+    <div class="container">
+        <div class="row text-center">
+
+            <div class="col-md-3">
+                <h4 class="fw-bold">5,000+</h4>
+                <small>Medical Products</small>
+            </div>
+
+            <div class="col-md-3">
+                <h4 class="fw-bold">500+</h4>
+                <small>Verified Vendors</small>
+            </div>
+
+            <div class="col-md-3">
+                <h4 class="fw-bold">20,000+</h4>
+                <small>Customers Served</small>
+            </div>
+
+            <div class="col-md-3">
+                <h4 class="fw-bold">100%</h4>
+                <small>Secure Transactions</small>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- CATEGORIES -->
+<div class="container my-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h4 class="fw-bold">Categories</h4>
+
+        <a href="{% url 'category_list' %}" class="text-decoration-none">
+            View all
+        </a>
+
+    </div>
+
+    <div class="row g-3">
+
+        {% for category in categories %}
+
+        <div class="col-6 col-md-3 col-lg-2">
+
+            <a href="{% url 'category_products' category.slug %}"
+               class="text-decoration-none text-dark">
+
+                <div class="card shadow-sm border-0 text-center p-3 h-100 category-card">
+
+                    {% if category.image %}
+
+                        <img src="{{ category.image.url }}"
+                             class="img-fluid rounded"
+                             style="height:80px; object-fit:cover;">
+
+                    {% else %}
+
+                        <div class="bg-light rounded d-flex align-items-center justify-content-center"
+                             style="height:80px;">
+                            <small class="text-muted">No Image</small>
+                        </div>
+
+                    {% endif %}
+
+                    <small class="mt-3 fw-semibold">
+                        {{ category.name }}
+                    </small>
+
+                    <small class="text-muted">
+                        {{ category.product_set.count }} item{{ category.product_set.count|pluralize }}
+                    </small>
+
+                </div>
+
+            </a>
+
+        </div>
+
+        {% empty %}
+
+        <div class="col-12">
+            <div class="alert alert-light border">
+                No categories available.
+            </div>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+
+<!-- PROMO BANNER -->
+<section class="container mb-5">
+
+    <div class="bg-primary text-white rounded-4 p-5">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-8">
+
+                <h2 class="fw-bold">
+                    Save More on Laboratory & Medical Supplies
+                </h2>
+
+                <p>
+                    Get exclusive deals from verified medical suppliers across Africa.
+                </p>
+
+            </div>
+
+            <div class="col-lg-4 text-lg-end">
+
+                <a href="{% url 'product_list' %}"
+                   class="btn btn-light btn-lg">
+
+                    Shop Deals
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURED PRODUCTS -->
+<div class="container mb-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h4 class="fw-bold">Featured Products</h4>
+
+        <a href="{% url 'product_list' %}?featured=1"
+           class="text-decoration-none">
+
+            View all
+
+        </a>
+
+    </div>
+
+    <div class="row g-4">
+
+        {% for product in featured_products %}
+
+        <div class="col-6 col-md-3">
+
+            <div class="card product-card border-0 shadow-sm h-100">
+
+                <div class="position-relative">
+
+                    {% if product.images.first %}
+
+                        <img src="{{ product.images.first.image.url }}"
+                             class="card-img-top"
+                             style="height:220px; object-fit:cover;">
+
+                    {% else %}
+
+                        <img src="{% static 'images/default-product.png' %}"
+                             class="card-img-top"
+                             style="height:220px; object-fit:cover;">
+
+                    {% endif %}
+
+                    {% if product.is_featured %}
+                    <span class="badge bg-danger position-absolute top-0 start-0 m-2">
+                        Featured
+                    </span>
+                    {% endif %}
+
+                </div>
+
+                <div class="card-body">
+
+                    <small class="text-muted">
+                        {{ product.category.name }}
+                    </small>
+
+                    <h6 class="mt-2">
+                        {{ product.name|truncatechars:45 }}
+                    </h6>
+
+                    <div class="mb-3">
+                        <span class="fw-bold text-primary fs-5">
+                            ₦{{ product.price }}
+                        </span>
+                    </div>
+
+                    <a href="{% url 'product_detail' product.slug %}"
+                       class="btn btn-primary w-100">
+
+                        View Product
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="col-12">
+            <div class="alert alert-light border">
+                No featured products yet.
+            </div>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+
+<!-- LATEST PRODUCTS -->
+<div class="container mb-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h4 class="fw-bold">Latest Products</h4>
+
+        <a href="{% url 'product_list' %}" class="text-decoration-none">
+            View all
+        </a>
+
+    </div>
+
+    <div class="row g-4">
+
+        {% for product in latest_products %}
+
+        <div class="col-6 col-md-3">
+
+            <div class="card product-card border-0 shadow-sm h-100">
+
+                {% if product.images.first %}
+
+                    <img src="{{ product.images.first.image.url }}"
+                         class="card-img-top"
+                         style="height:220px; object-fit:cover;">
+
+                {% else %}
+
+                    <img src="{% static 'images/default-product.png' %}"
+                         class="card-img-top"
+                         style="height:220px; object-fit:cover;">
+
+                {% endif %}
+
+                <div class="card-body d-flex flex-column">
+
+                    <h6 class="card-title">
+                        {{ product.name|truncatechars:45 }}
+                    </h6>
+
+                    <p class="fw-bold text-primary mb-3">
+                        ₦{{ product.price }}
+                    </p>
+
+                    <a href="{% url 'product_detail' product.slug %}"
+                       class="btn btn-outline-primary btn-sm mt-auto">
+
+                        View Product
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="col-12">
+            <div class="alert alert-light border">
+                No latest products available.
+            </div>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+
+<!-- BRANDS -->
+<div class="container mb-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h4 class="fw-bold">Trusted Brands</h4>
+
+        <a href="{% url 'brand_list' %}" class="text-decoration-none">
+            View all
+        </a>
+
+    </div>
+
+    <div class="row g-3 text-center">
+
+        {% for brand in brands %}
+
+        <div class="col-4 col-md-2">
+
+            <div class="p-3 bg-white shadow-sm rounded h-100 border">
+
+                {% if brand.logo %}
+
+                    <img src="{{ brand.logo.url }}"
+                         class="img-fluid"
+                         style="height:50px; object-fit:contain;">
+
+                {% else %}
+
+                    <strong>{{ brand.name }}</strong>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="col-12">
+            <div class="alert alert-light border">
+                No brands available.
+            </div>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+
+<!-- VENDOR CTA -->
+<section class="container mb-5">
+
+    <div class="card border-0 shadow-lg">
+
+        <div class="card-body p-5 text-center">
+
+            <h2 class="fw-bold">Grow Your Medical Business</h2>
+
+            <p class="text-muted">
+                Join hundreds of vendors already selling through MediBridge Africa.
+            </p>
+
+            <a href="{% url 'register' %}"
+               class="btn btn-primary btn-lg">
+
+                Start Selling Today
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+{% endblock %}

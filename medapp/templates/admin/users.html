@@ -1,0 +1,113 @@
+{% extends "admin_base.html" %}
+
+{% block content %}
+
+<h3 class="mb-3">User Management</h3>
+
+<!-- SEARCH + FILTER -->
+<form method="GET" class="row g-2 mb-4">
+
+    <div class="col-md-5">
+        <input type="text" name="q" class="form-control" placeholder="Search users...">
+    </div>
+
+    <div class="col-md-3">
+        <select name="role" class="form-control">
+            <option value="">All Roles</option>
+            <option value="admin">Admin</option>
+            <option value="vendor">Vendor</option>
+            <option value="customer">Customer</option>
+            <option value="logistics">Logistics</option>
+        </select>
+    </div>
+
+    <div class="col-md-2">
+        <button class="btn btn-primary w-100">Filter</button>
+    </div>
+
+</form>
+
+<!-- STATS CARDS -->
+<div class="row mb-4">
+
+    <div class="col-md-3">
+        <div class="card p-3 bg-dark text-white">
+            <h6>Total Users</h6>
+            <h3>{{ total_users }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3 bg-primary text-white">
+            <h6>Admins</h6>
+            <h3>{{ admins }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3 bg-success text-white">
+            <h6>Vendors</h6>
+            <h3>{{ vendors }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3 bg-warning text-dark">
+            <h6>Customers</h6>
+            <h3>{{ customers }}</h3>
+        </div>
+    </div>
+
+</div>
+
+<!-- USERS TABLE -->
+<div class="card p-3">
+
+    <table class="table table-hover">
+
+        <thead class="table-dark">
+            <tr>
+                <th>User</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Phone</th>
+                <th>Status</th>
+                <th>Date Joined</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for user in users %}
+            <tr>
+                <td>
+                    <strong>{{ user.username }}</strong>
+                </td>
+
+                <td>{{ user.email }}</td>
+
+                <td>
+                    <span class="badge bg-info">{{ user.role }}</span>
+                </td>
+
+                <td>{{ user.phone }}</td>
+
+                <td>
+                    {% if user.is_active %}
+                        <span class="badge bg-success">Active</span>
+                    {% else %}
+                        <span class="badge bg-danger">Inactive</span>
+                    {% endif %}
+                </td>
+
+                <td>{{ user.created_at }}</td>
+            </tr>
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,219 @@
+{% extends "vendor/base.html" %}
+
+{% block title %}My Products{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+        <h3>My Products</h3>
+        <p class="text-muted mb-0">
+            Manage your product inventory
+        </p>
+    </div>
+
+    <a href="{% url 'add_product' %}" class="btn btn-success">
+        <i class="bi bi-plus-circle"></i>
+        Add Product
+    </a>
+
+</div>
+
+<!-- FILTERS -->
+<form method="GET" class="row g-2 mb-4">
+
+    <div class="col-md-5">
+        <input type="text"
+               name="q"
+               value="{{ query }}"
+               class="form-control"
+               placeholder="Search products...">
+    </div>
+
+    <div class="col-md-3">
+        <select name="stock" class="form-select">
+
+            <option value="">All Stock</option>
+
+            <option value="low"
+                {% if stock == "low" %}selected{% endif %}>
+                Low Stock
+            </option>
+
+            <option value="out"
+                {% if stock == "out" %}selected{% endif %}>
+                Out of Stock
+            </option>
+
+        </select>
+    </div>
+
+    <div class="col-md-2">
+        <button class="btn btn-primary w-100">
+            Filter
+        </button>
+    </div>
+
+</form>
+
+<!-- STATS -->
+<div class="row mb-4 g-3">
+
+    <div class="col-md-4">
+        <div class="card p-3 bg-primary text-white">
+            <h6>Total Products</h6>
+            <h3>{{ total_products }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-3 bg-warning text-dark">
+            <h6>Low Stock</h6>
+            <h3>{{ low_stock }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-3 bg-danger text-white">
+            <h6>Out of Stock</h6>
+            <h3>{{ out_of_stock }}</h3>
+        </div>
+    </div>
+
+</div>
+
+<!-- PRODUCTS TABLE -->
+<div class="card p-3">
+
+    <table class="table table-hover align-middle">
+
+        <thead class="table-dark">
+
+            <tr>
+                <th>Image</th>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Status</th>
+                <th>Created</th>
+                <th>Actions</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for product in products %}
+            <tr>
+
+                <!-- IMAGE -->
+                <td width="80">
+
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}"
+                             width="55"
+                             height="55"
+                             class="rounded object-fit-cover">
+                    {% else %}
+                        <div class="bg-light rounded d-flex align-items-center justify-content-center"
+                             style="width:55px;height:55px;">
+                            <i class="bi bi-image text-muted"></i>
+                        </div>
+                    {% endif %}
+
+                </td>
+
+                <!-- PRODUCT -->
+                <td>
+                    <strong>{{ product.name }}</strong>
+                    <br>
+                    <small class="text-muted">
+                        {{ product.category }}
+                    </small>
+                </td>
+
+                <!-- PRICE -->
+                <td>
+                    ₦{{ product.price }}
+                </td>
+
+                <!-- STOCK -->
+                <td>
+
+                    {% if product.stock_quantity <= 5 %}
+                        <span class="badge bg-danger">
+                            {{ product.stock_quantity }}
+                        </span>
+                    {% else %}
+                        <span class="badge bg-success">
+                            {{ product.stock_quantity }}
+                        </span>
+                    {% endif %}
+
+                </td>
+
+                <!-- STATUS -->
+                <td>
+
+                    {% if product.is_available %}
+                        <span class="badge bg-success">
+                            Active
+                        </span>
+                    {% else %}
+                        <span class="badge bg-secondary">
+                            Disabled
+                        </span>
+                    {% endif %}
+
+                </td>
+
+                <!-- DATE -->
+                <td>
+                    {{ product.created_at|date:"M d, Y" }}
+                </td>
+
+                <!-- ACTIONS -->
+                <td>
+
+                    <div class="d-flex gap-2">
+
+                        <a href="{% url 'edit_product' product.slug %}"
+                        class="btn btn-sm btn-primary">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+
+                        <a href="{% url 'delete_product' product.slug %}"
+                        class="btn btn-sm btn-danger">
+                            <i class="bi bi-trash"></i>
+                        </a>
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+                <td colspan="7" class="text-center py-5">
+
+                    <i class="bi bi-box fs-1 text-muted"></i>
+
+                    <p class="mt-3 text-muted">
+                        No products found
+                    </p>
+
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

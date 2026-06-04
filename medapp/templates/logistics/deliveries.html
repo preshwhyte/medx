@@ -1,0 +1,200 @@
+{% extends "logistics/base.html" %}
+
+{% block title %}
+Deliveries
+{% endblock %}
+
+{% block page_title %}
+Deliveries Management
+{% endblock %}
+
+{% block content %}
+
+<!-- HEADER -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+        <h3 class="fw-bold mb-1">Deliveries</h3>
+        <p class="text-muted mb-0">Manage all assigned deliveries</p>
+    </div>
+
+</div>
+
+<!-- STATS -->
+<div class="row g-3 mb-4">
+
+    <div class="col-md-3">
+        <div class="card p-3 bg-primary text-white">
+            <h6>Total Deliveries</h6>
+            <h3>{{ total_deliveries }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3 bg-warning text-dark">
+            <h6>Pending Pickup</h6>
+            <h3>{{ pending_deliveries }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3 bg-info text-white">
+            <h6>In Transit</h6>
+            <h3>{{ transit_deliveries }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3 bg-success text-white">
+            <h6>Completed</h6>
+            <h3>{{ completed_deliveries }}</h3>
+        </div>
+    </div>
+
+</div>
+
+<!-- FILTER -->
+<div class="card border-0 shadow-sm mb-4">
+
+    <div class="card-body">
+
+        <form method="GET" class="row g-2 align-items-center">
+
+            <div class="col-md-4">
+
+                <select name="status" class="form-select">
+
+                    <option value="" {% if not request.GET.status %}selected{% endif %}>
+                        All Deliveries
+                    </option>
+
+                    <option value="processing"
+                        {% if request.GET.status == "processing" %}selected{% endif %}>
+                        Pending Pickup
+                    </option>
+
+                    <option value="shipped"
+                        {% if request.GET.status == "shipped" %}selected{% endif %}>
+                        In Transit
+                    </option>
+
+                    <option value="delivered"
+                        {% if request.GET.status == "delivered" %}selected{% endif %}>
+                        Delivered
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="col-md-2">
+                <button class="btn btn-primary w-100">
+                    Filter
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- TABLE -->
+<div class="card border-0 shadow-sm">
+
+    <div class="card-body">
+
+        <div class="table-responsive">
+
+            <table class="table align-middle">
+
+                <thead class="table-light">
+
+                    <tr>
+                        <th>Order</th>
+                        <th>Customer</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for delivery in deliveries %}
+
+                    <tr>
+
+                        <td>
+                            <strong>#{{ delivery.order_number }}</strong>
+                        </td>
+
+                        <td>
+                            {{ delivery.user.username }}
+                        </td>
+
+                        <td>
+                            ₦{{ delivery.total_amount }}
+                        </td>
+
+                        <td>
+
+                            {% if delivery.status == "processing" %}
+                                <span class="badge bg-warning text-dark">
+                                    Pending Pickup
+                                </span>
+
+                            {% elif delivery.status == "shipped" %}
+                                <span class="badge bg-info">
+                                    In Transit
+                                </span>
+
+                            {% elif delivery.status == "delivered" %}
+                                <span class="badge bg-success">
+                                    Delivered
+                                </span>
+
+                            {% else %}
+                                <span class="badge bg-secondary">
+                                    {{ delivery.status }}
+                                </span>
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+                            {{ delivery.ordered_at|date:"M d, Y" }}
+                        </td>
+
+                        <td>
+                            <a href="{% url 'update_delivery_status' delivery.id %}"
+                               class="btn btn-sm btn-primary">
+                                Update
+                            </a>
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="6" class="text-center py-5 text-muted">
+                            No deliveries available
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

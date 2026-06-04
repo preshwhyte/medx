@@ -1,0 +1,287 @@
+{% extends 'base.html' %}
+
+{% block title %}Checkout | MediBridge Africa{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4 mb-5">
+
+    <!-- PAGE HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2 class="fw-bold mb-1">Checkout</h2>
+            <p class="text-muted mb-0">
+                Complete your order securely
+            </p>
+        </div>
+
+        <a href="{% url 'cart_detail' %}" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i>
+            Back to Cart
+        </a>
+
+    </div>
+
+    <div class="row g-4">
+
+        <!-- LEFT SIDE -->
+        <div class="col-lg-7">
+
+            <div class="card border-0 shadow-sm mb-4">
+
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0 fw-semibold">Order Summary</h5>
+                </div>
+
+                <div class="card-body">
+
+                    {% if items %}
+
+                        <div class="table-responsive">
+                            <table class="table align-middle">
+
+                                <thead>
+                                    <tr>
+                                        <th>Product</th>
+                                        <th>Qty</th>
+                                        <th>Total</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+
+                                    {% for item in items %}
+                                    <tr>
+
+                                        <td>
+                                            <div class="d-flex align-items-center gap-3">
+
+                                                {% if item.product.images.first %}
+                                                    <img src="{{ item.product.images.first.image.url }}"
+                                                         width="60"
+                                                         height="60"
+                                                         class="rounded"
+                                                         style="object-fit: cover;">
+                                                {% endif %}
+
+                                                <div>
+                                                    <h6 class="mb-1">{{ item.product.name }}</h6>
+                                                    <small class="text-muted">
+                                                        ₦{{ item.product.price }}
+                                                    </small>
+                                                </div>
+
+                                            </div>
+                                        </td>
+
+                                        <td>{{ item.quantity }}</td>
+
+                                        <td class="fw-semibold">
+                                            ₦{{ item.total_price }}
+                                        </td>
+
+                                    </tr>
+                                    {% endfor %}
+
+                                </tbody>
+
+                            </table>
+                        </div>
+
+                    {% else %}
+
+                        <div class="text-center py-5">
+                            <h5>Your cart is empty</h5>
+                            <a href="{% url 'product_list' %}" class="btn btn-primary mt-2">
+                                Continue Shopping
+                            </a>
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="col-lg-5">
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <!-- SHIPPING ADDRESS -->
+                <div class="card border-0 shadow-sm mb-4">
+
+                    <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0 fw-semibold">Shipping Address</h5>
+
+                        <a href="{% url 'add_address' %}" class="btn btn-sm btn-outline-primary">
+                            Add Address
+                        </a>
+                    </div>
+
+                    <div class="card-body">
+
+                        {% if addresses %}
+
+                            {% for address in addresses %}
+
+                            <div class="border rounded p-3 mb-3">
+
+                                <div class="form-check">
+
+                                    <input class="form-check-input"
+                                           type="radio"
+                                           name="address"
+                                           value="{{ address.id }}"
+                                           id="address{{ address.id }}"
+                                           {% if address.default or forloop.first %}checked{% endif %}>
+
+                                    <label class="form-check-label w-100"
+                                           for="address{{ address.id }}">
+
+                                        <strong>{{ address.full_name }}</strong><br>
+
+                                        <small class="text-muted">{{ address.phone }}</small><br>
+
+                                        <small>
+                                            {{ address.address }},
+                                            {{ address.city }},
+                                            {{ address.state }},
+                                            {{ address.country }}
+                                        </small>
+
+                                    </label>
+
+                                </div>
+
+                            </div>
+
+                            {% endfor %}
+
+                        {% else %}
+
+                            <div class="text-center py-3">
+                                <p class="text-muted">No shipping address found.</p>
+                                <a href="{% url 'add_address' %}" class="btn btn-primary btn-sm">
+                                    Add Address
+                                </a>
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+                <!-- PAYMENT METHOD -->
+                <div class="card border-0 shadow-sm mb-4">
+
+                    <div class="card-header bg-white border-0">
+                        <h5 class="mb-0 fw-semibold">Payment Method</h5>
+                    </div>
+
+                    <div class="card-body">
+
+                        <!-- PAYSTACK -->
+                        <div class="border rounded p-3 mb-3">
+
+                            <div class="form-check">
+
+                                <input class="form-check-input"
+                                       type="radio"
+                                       name="payment_method"
+                                       value="paystack"
+                                       id="payOnline"
+                                       checked>
+
+                                <label class="form-check-label" for="payOnline">
+
+                                    <strong>Pay Online (Paystack)</strong><br>
+                                    <small class="text-muted">
+                                        Secure payment via Paystack
+                                    </small>
+
+                                </label>
+
+                            </div>
+
+                        </div>
+
+                        <!-- CASH -->
+                        <div class="border rounded p-3">
+
+                            <div class="form-check">
+
+                                <input class="form-check-input"
+                                       type="radio"
+                                       name="payment_method"
+                                       value="cash"
+                                       id="cashDelivery">
+
+                                <label class="form-check-label" for="cashDelivery">
+
+                                    <strong>Cash on Delivery</strong><br>
+                                    <small class="text-muted">
+                                        Pay when your order arrives
+                                    </small>
+
+                                </label>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- ORDER TOTAL -->
+                <div class="card border-0 shadow-sm">
+
+                    <div class="card-body">
+
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Items</span>
+                            <span>{{ items|length }}</span>
+                        </div>
+
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Shipping</span>
+                            <span>₦2,000.00</span>
+                        </div>
+
+                        <hr>
+
+                        <div class="d-flex justify-content-between">
+                            <h5 class="fw-bold">Total</h5>
+                            <h5 class="fw-bold text-success">
+                                ₦{{ total_price }}
+                            </h5>
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-success w-100 mt-4 py-2"
+                                {% if not items %}disabled{% endif %}>
+
+                            <i class="bi bi-bag-check"></i>
+                            Place Order
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

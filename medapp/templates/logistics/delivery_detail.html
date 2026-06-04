@@ -1,0 +1,131 @@
+{% extends 'logistics/base.html' %}
+
+{% block title %}Delivery Details{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2>Delivery Details</h2>
+
+    <div>
+
+        <a href="{% url 'assign_rider' delivery.tracking_number %}"
+           class="btn btn-primary">
+            Assign Rider
+        </a>
+
+        <a href="{% url 'update_delivery_status' delivery.tracking_number %}"
+           class="btn btn-success">
+            Update Status
+        </a>
+
+    </div>
+
+</div>
+
+
+<div class="card border-0 shadow-sm mb-4">
+
+    <div class="card-body">
+
+        <div class="row">
+
+            <div class="col-md-6 mb-3">
+                <strong>Tracking Number:</strong>
+                <br>
+                {{ delivery.tracking_number }}
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <strong>Order Number:</strong>
+                <br>
+                {{ delivery.order.order_number }}
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <strong>Customer:</strong>
+                <br>
+                {{ delivery.order.full_name }}
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <strong>Phone:</strong>
+                <br>
+                {{ delivery.order.phone }}
+            </div>
+
+            <div class="col-md-12 mb-3">
+                <strong>Address:</strong>
+                <br>
+                {{ delivery.order.address }}
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <strong>Status:</strong>
+                <br>
+                {{ delivery.get_status_display }}
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <strong>Rider:</strong>
+                <br>
+                {{ delivery.rider.username|default:'Not Assigned' }}
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="card border-0 shadow-sm">
+
+    <div class="card-header bg-white">
+        <h5 class="mb-0">Ordered Items</h5>
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table align-middle mb-0">
+
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Vendor</th>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for item in delivery.order.items.all %}
+
+                <tr>
+
+                    <td>{{ item.product.name }}</td>
+
+                    <td>{{ item.vendor.business_name }}</td>
+
+                    <td>{{ item.quantity }}</td>
+
+                    <td>₦{{ item.price }}</td>
+
+                    <td>₦{{ item.total }}</td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

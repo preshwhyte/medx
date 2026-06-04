@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Brands</h2>
+
+    <a href="{% url 'add_brand' %}" class="btn btn-dark">
+        + Add Brand
+    </a>
+</div>
+
+<div class="card shadow-sm">
+
+    <div class="card-body p-0">
+
+        <table class="table table-hover mb-0">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>Name</th>
+                    <th>Products</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for brand in brands %}
+
+                <tr>
+                    <td>{{ brand.name }}</td>
+                    <td>{{ brand.product_set.count }}</td>
+
+                    <td>
+                        <a href="{% url 'edit_brand' brand.id %}" class="btn btn-sm btn-warning">Edit</a>
+                        <a href="{% url 'delete_brand' brand.id %}" class="btn btn-sm btn-danger"
+                           onclick="return confirm('Delete this brand?')">
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="3" class="text-center">No brands found</td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

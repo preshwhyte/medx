@@ -1,0 +1,382 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .product-card {
+        transition: all 0.3s ease;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .product-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 .75rem 1.5rem rgba(0,0,0,.12) !important;
+    }
+
+    .product-image {
+        height: 220px;
+        object-fit: cover;
+        width: 100%;
+    }
+
+    .product-title {
+        overflow: hidden;
+        font-size: 0.95rem;
+        line-height: 1.3;
+        margin-bottom: 0.2rem;
+    }
+
+    .search-card {
+        border-radius: 14px;
+    }
+
+    .pagination {
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .page-link {
+        border-radius: 8px;
+    }
+    .card-body {
+    padding: 0.8rem;
+    }   
+
+    .card-body > * {
+        margin-bottom: 0.25rem !important;
+    }
+
+    @media (max-width: 767px) {
+
+        .product-image {
+            height: 150px;
+        }
+
+        .product-title {
+            min-height: 42px;
+            font-size: .88rem;
+        }
+
+        .card-body {
+            padding: .85rem;
+        }
+
+        .price-text {
+            font-size: 1rem !important;
+        }
+
+        .mobile-stack {
+            text-align: center;
+        }
+
+        .mobile-stack .btn {
+            width: 100%;
+        }
+
+        .search-btn {
+            width: 100%;
+        }
+
+        .page-link {
+            padding: .4rem .7rem;
+            font-size: .9rem;
+        }
+    }
+</style>
+
+<div class="container py-4">
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4 mobile-stack">
+
+        <div>
+
+            <h2 class="fw-bold mb-1">
+                All Products
+            </h2>
+
+            <p class="text-muted mb-0">
+                Browse our medical products and supplies
+            </p>
+
+        </div>
+
+        {% if user.is_authenticated and user.role == "vendor" %}
+
+        <a href="{% url 'add_product' %}"
+           class="btn btn-success">
+
+            + Add Product
+
+        </a>
+
+        {% endif %}
+
+    </div>
+
+    <!-- SEARCH -->
+    <div class="card border-0 shadow-sm search-card mb-4">
+
+        <div class="card-body">
+
+            <form method="GET">
+
+                <div class="row g-2">
+
+                    <div class="col-12 col-md-10">
+
+                        <input type="text"
+                               name="q"
+                               value="{{ query }}"
+                               class="form-control form-control-lg"
+                               placeholder="Search products, brands, categories, SKU...">
+
+                    </div>
+
+                    <div class="col-12 col-md-2">
+
+                        <button type="submit"
+                                class="btn btn-primary btn-lg w-100 search-btn">
+
+                            Search
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- SEARCH RESULT -->
+    {% if query %}
+
+    <div class="alert alert-light border d-flex justify-content-between align-items-center flex-wrap">
+
+        <div>
+            Search results for:
+            <strong>"{{ query }}"</strong>
+        </div>
+
+        <small class="text-muted">
+
+            {{ products.paginator.count }}
+            result{{ products.paginator.count|pluralize }}
+
+        </small>
+
+    </div>
+
+    {% endif %}
+
+    <!-- PRODUCTS -->
+    <div class="row g-3 g-md-4">
+
+        {% for product in products %}
+
+        <div class="col-6 col-md-4 col-lg-3">
+
+            <div class="card h-100 border-0 shadow-sm product-card">
+
+                <!-- IMAGE -->
+                {% if product.images.first %}
+
+                <img src="{{ product.images.first.image.url }}"
+                     class="product-image">
+
+                {% else %}
+
+                <div class="bg-light d-flex align-items-center justify-content-center product-image">
+
+                    <span class="text-muted">
+                        No Image
+                    </span>
+
+                </div>
+
+                {% endif %}
+
+                <div class="card-body d-flex flex-column">
+
+                    <small class="text-muted mb-0">
+
+                        {{ product.category.name|default:"Uncategorized" }}
+
+                    </small>
+
+                    <h6 class="product-title fw-semibold mb-1">
+
+                        {{ product.name }}
+
+                    </h6>
+
+                    {% if product.stock_quantity > 0 %}
+
+                    <small class="text-success mb-1">
+
+                        In Stock ({{ product.stock_quantity }})
+
+                    </small>
+
+                    {% else %}
+
+                    <small class="text-danger mb-1">
+
+                        Out of Stock
+
+                    </small>
+
+                    {% endif %}
+
+                    {% if product.is_featured %}
+
+                    <span class="badge bg-warning text-dark mb-1 align-self-start">
+
+                        Featured
+
+                    </span>
+
+                    {% endif %}
+
+                    <div class="mb-2">
+
+                        <span class="fw-bold text-primary fs-5 price-text">
+
+                            ₦{{ product.price }}
+
+                        </span>
+
+                    </div>
+
+                    <div class="mt-auto">
+
+                        <a href="{% url 'product_detail' product.slug %}"
+                           class="btn btn-primary w-100">
+
+                            View Product
+
+                        </a>
+
+                        <a href="{% url 'add_to_cart' product.id %}"
+                           class="btn btn-success w-100 mt-2">
+
+                            Add to Cart
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="col-12">
+
+            <div class="card border-0 shadow-sm">
+
+                <div class="card-body text-center py-5">
+
+                    <h5 class="fw-bold">
+                        No products found
+                    </h5>
+
+                    <p class="text-muted">
+                        Try a different search keyword.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- PAGINATION -->
+    {% if products.has_other_pages %}
+
+    <nav class="mt-5">
+
+        <ul class="pagination justify-content-center">
+
+            {% if products.has_previous %}
+
+            <li class="page-item">
+
+                <a class="page-link"
+                   href="?page={{ products.previous_page_number }}&q={{ query }}">
+
+                    Previous
+
+                </a>
+
+            </li>
+
+            {% endif %}
+
+            {% for num in products.paginator.page_range %}
+
+                {% if products.number == num %}
+
+                <li class="page-item active">
+
+                    <span class="page-link">
+
+                        {{ num }}
+
+                    </span>
+
+                </li>
+
+                {% else %}
+
+                <li class="page-item">
+
+                    <a class="page-link"
+                       href="?page={{ num }}&q={{ query }}">
+
+                        {{ num }}
+
+                    </a>
+
+                </li>
+
+                {% endif %}
+
+            {% endfor %}
+
+            {% if products.has_next %}
+
+            <li class="page-item">
+
+                <a class="page-link"
+                   href="?page={{ products.next_page_number }}&q={{ query }}">
+
+                    Next
+
+                </a>
+
+            </li>
+
+            {% endif %}
+
+        </ul>
+
+    </nav>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

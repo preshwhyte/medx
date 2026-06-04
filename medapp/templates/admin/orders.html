@@ -1,0 +1,259 @@
+{% extends "admin_base.html" %}
+
+{% block title %}Orders - Admin{% endblock %}
+
+{% block content %}
+
+<h3 class="mb-3">Order Management</h3>
+
+<!-- FILTERS -->
+<form method="GET" class="row g-2 mb-4">
+
+    <div class="col-md-4">
+        <input type="text"
+               name="q"
+               value="{{ query }}"
+               class="form-control"
+               placeholder="Search order, user, email, transaction ID...">
+    </div>
+
+    <div class="col-md-2">
+        <select name="status" class="form-control">
+
+            <option value="">All Status</option>
+
+            <option value="pending" {% if status == "pending" %}selected{% endif %}>
+                Pending
+            </option>
+
+            <option value="processing" {% if status == "processing" %}selected{% endif %}>
+                Processing
+            </option>
+
+            <option value="shipped" {% if status == "shipped" %}selected{% endif %}>
+                Shipped
+            </option>
+
+            <option value="delivered" {% if status == "delivered" %}selected{% endif %}>
+                Delivered
+            </option>
+
+            <option value="cancelled" {% if status == "cancelled" %}selected{% endif %}>
+                Cancelled
+            </option>
+
+        </select>
+    </div>
+
+    <div class="col-md-2">
+        <select name="payment" class="form-control">
+
+            <option value="">Payment</option>
+
+            <option value="paid" {% if payment == "paid" %}selected{% endif %}>
+                Paid
+            </option>
+
+            <option value="pending" {% if payment == "pending" %}selected{% endif %}>
+                Unpaid
+            </option>
+
+        </select>
+    </div>
+
+    <div class="col-md-2">
+        <button class="btn btn-primary w-100">
+            Filter
+        </button>
+    </div>
+
+</form>
+
+<!-- STATS -->
+<div class="row mb-4">
+
+    <div class="col-md-3">
+        <div class="card p-3 bg-primary text-white">
+            <h6>Total Orders</h6>
+            <h3>{{ total_orders }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3 bg-warning text-dark">
+            <h6>Pending</h6>
+            <h3>{{ pending_orders }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3 bg-success text-white">
+            <h6>Delivered</h6>
+            <h3>{{ delivered_orders }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3 bg-danger text-white">
+            <h6>Unpaid</h6>
+            <h3>{{ unpaid_orders }}</h3>
+        </div>
+    </div>
+
+</div>
+
+<!-- TABLE -->
+<div class="card p-3">
+
+    <div class="table-responsive">
+
+        <table class="table table-hover align-middle">
+
+            <thead class="table-dark">
+
+                <tr>
+                    <th>Order No</th>
+                    <th>User</th>
+                    <th>Status</th>
+                    <th>Payment</th>
+                    <th>Transaction ID</th>
+                    <th>Method</th>
+                    <th>Amount</th>
+                    <th>Date</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for order in orders %}
+
+                <tr>
+
+                    <td>
+                        <strong>{{ order.order_number }}</strong>
+                    </td>
+
+                    <td>
+                        {{ order.user.username }}
+                    </td>
+
+                    <!-- STATUS -->
+                    <td>
+
+                        {% if order.status == 'pending' %}
+                            <span class="badge bg-warning text-dark">Pending</span>
+
+                        {% elif order.status == 'processing' %}
+                            <span class="badge bg-info">Processing</span>
+
+                        {% elif order.status == 'shipped' %}
+                            <span class="badge bg-primary">Shipped</span>
+
+                        {% elif order.status == 'delivered' %}
+                            <span class="badge bg-success">Delivered</span>
+
+                        {% elif order.status == 'cancelled' %}
+                            <span class="badge bg-danger">Cancelled</span>
+
+                        {% else %}
+                            <span class="badge bg-secondary">
+                                {{ order.status }}
+                            </span>
+                        {% endif %}
+
+                    </td>
+
+                    <!-- PAYMENT -->
+                    <td>
+
+                        {% if order.is_paid %}
+
+                            <span class="badge bg-success">Paid</span>
+
+                        {% else %}
+
+                            <span class="badge bg-danger">Unpaid</span>
+
+                            <br>
+
+                            <a href="{% url 'mark_order_paid' order.id %}"
+                               class="btn btn-sm btn-success mt-1">
+                                Mark as Paid
+                            </a>
+
+                        {% endif %}
+
+                    </td>
+
+                    <!-- TRANSACTION ID (CORRECT: uses related_name='payments') -->
+                    <td>
+
+                        {% with payment=order.payments.first %}
+
+                            {% if payment %}
+
+                                <code>{{ payment.transaction_id }}</code>
+
+                            {% else %}
+
+                                <span class="text-muted">—</span>
+
+                            {% endif %}
+
+                        {% endwith %}
+
+                    </td>
+
+                    <!-- METHOD -->
+                    <td>
+
+                        {% with payment=order.payments.first %}
+
+                            {% if payment %}
+
+                                <span class="badge bg-secondary">
+                                    {{ payment.get_payment_method_display }}
+                                </span>
+
+                            {% else %}
+
+                                <span class="text-muted">N/A</span>
+
+                            {% endif %}
+
+                        {% endwith %}
+
+                    </td>
+
+                    <!-- AMOUNT -->
+                    <td>
+                        <strong>₦{{ order.total_amount }}</strong>
+                    </td>
+
+                    <!-- DATE -->
+                    <td>
+                        {{ order.ordered_at|date:"M d, Y H:i" }}
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="8" class="text-center text-muted py-4">
+                        No orders found
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

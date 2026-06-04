@@ -1,0 +1,131 @@
+{% extends "admin_base.html" %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2 class="fw-bold">Payments</h2>
+            <p class="text-muted mb-0">All transaction records</p>
+        </div>
+
+    </div>
+
+    <!-- FILTERS -->
+    <form method="GET" class="row g-2 mb-4">
+
+        <div class="col-md-3">
+            <select name="status" class="form-select">
+                <option value="">All Status</option>
+                <option value="pending" {% if status == "pending" %}selected{% endif %}>Pending</option>
+                <option value="successful" {% if status == "successful" %}selected{% endif %}>Successful</option>
+                <option value="failed" {% if status == "failed" %}selected{% endif %}>Failed</option>
+            </select>
+        </div>
+
+        <div class="col-md-3">
+            <select name="method" class="form-select">
+                <option value="">All Methods</option>
+                <option value="paystack" {% if method == "paystack" %}selected{% endif %}>Paystack</option>
+                <option value="flutterwave" {% if method == "flutterwave" %}selected{% endif %}>Flutterwave</option>
+                <option value="cash" {% if method == "cash" %}selected{% endif %}>Cash</option>
+            </select>
+        </div>
+
+        <div class="col-md-2">
+            <button class="btn btn-primary w-100">Filter</button>
+        </div>
+
+    </form>
+
+    <!-- TABLE -->
+    <div class="card shadow-sm border-0">
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle mb-0">
+
+                <thead class="table-light">
+
+                    <tr>
+                        <th>Transaction ID</th>
+                        <th>Order</th>
+                        <th>Amount</th>
+                        <th>Method</th>
+                        <th>Status</th>
+                        <th>Reference</th>
+                        <th>Date</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for payment in payments %}
+
+                    <tr>
+
+                        <td>
+                            <small class="text-muted">
+                                {{ payment.transaction_id }}
+                            </small>
+                        </td>
+
+                        <td>
+                            #{{ payment.order.id }}
+                        </td>
+
+                        <td>
+                            <strong>₦{{ payment.amount }}</strong>
+                        </td>
+
+                        <td>
+                            {{ payment.get_payment_method_display }}
+                        </td>
+
+                        <td>
+                            {% if payment.status == "successful" %}
+                                <span class="badge bg-success">Successful</span>
+                            {% elif payment.status == "pending" %}
+                                <span class="badge bg-warning text-dark">Pending</span>
+                            {% else %}
+                                <span class="badge bg-danger">Failed</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <small>{{ payment.reference|default:"-" }}</small>
+                        </td>
+
+                        <td>
+                            <small>
+                                {{ payment.created_at|date:"M d, Y H:i" }}
+                            </small>
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="7" class="text-center py-4">
+                            No payments found
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

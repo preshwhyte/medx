@@ -1,0 +1,119 @@
+{% extends "vendor/base.html" %}
+
+{% block title %}Vendor Dashboard{% endblock %}
+
+{% block content %}
+
+<h3 class="mb-3">Welcome, {{ vendor.business_name }}</h3>
+
+<!-- KPI -->
+<div class="row g-3">
+
+    <div class="col-md-3">
+        <div class="card p-3 bg-primary text-white">
+            <h6>Total Products</h6>
+            <h3>{{ total_products }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3 bg-warning text-dark">
+            <h6>Low Stock</h6>
+            <h3>{{ low_stock }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3 bg-danger text-white">
+            <h6>Out of Stock</h6>
+            <h3>{{ out_of_stock }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3 bg-success text-white">
+            <h6>Revenue</h6>
+            <h3>₦{{ total_revenue }}</h3>
+        </div>
+    </div>
+
+</div>
+
+<!-- SALES SUMMARY -->
+<div class="row mt-4">
+
+    <div class="col-md-4">
+        <div class="card p-3">
+            <h6>Total Orders</h6>
+            <h3>{{ total_orders }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-3">
+            <h6>Items Sold</h6>
+            <h3>{{ total_sales_items }}</h3>
+        </div>
+    </div>
+
+</div>
+
+<!-- RECENT PRODUCTS -->
+<div class="mt-5">
+
+    <h5>Recent Products</h5>
+
+    <table class="table table-hover mt-3">
+
+        <thead class="table-dark">
+            <tr>
+                <th>Name</th>
+                <th>Stock</th>
+                <th>Price</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for product in recent_products %}
+            <tr>
+                <td>{{ product.name }}</td>
+                <td>{{ product.stock_quantity }}</td>
+                <td>₦{{ product.price }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    </table>
+
+</div>
+
+<!-- RECENT SALES -->
+<div class="mt-5">
+
+    <h5>Recent Sales</h5>
+
+    <table class="table table-hover mt-3">
+
+        <thead class="table-dark">
+            <tr>
+                <th>Order</th>
+                <th>Product</th>
+                <th>Qty</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for item in recent_sales %}
+            <tr>
+                <td>{{ item.order.order_number }}</td>
+                <td>{{ item.product.name }}</td>
+                <td>{{ item.quantity }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

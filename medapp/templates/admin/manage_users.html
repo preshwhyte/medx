@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h3 class="mb-4">User Management</h3>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+
+        <div class="table-responsive">
+
+            <table class="table align-middle table-hover">
+
+                <thead class="table-light">
+                    <tr>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Change Role</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for user in users %}
+                    <tr>
+
+                        <!-- USERNAME -->
+                        <td>
+                            <strong>{{ user.username }}</strong>
+                        </td>
+
+                        <!-- EMAIL -->
+                        <td>{{ user.email }}</td>
+
+                        <!-- ROLE -->
+                        <td>
+                            <span class="badge bg-dark">
+                                {{ user.role }}
+                            </span>
+                        </td>
+
+                        <!-- STATUS -->
+                        <td>
+                            {% if user.is_active %}
+                                <span class="badge bg-success">Active</span>
+                            {% else %}
+                                <span class="badge bg-danger">Inactive</span>
+                            {% endif %}
+                        </td>
+
+                        <!-- CHANGE ROLE -->
+                        <td>
+
+                            <form method="POST"
+                                  action="{% url 'update_user_role' user.id %}"
+                                  class="d-flex gap-2">
+
+                                {% csrf_token %}
+
+                                <select name="role"
+                                        class="form-select form-select-sm">
+
+                                    <option value="customer"
+                                        {% if user.role == "customer" %}selected{% endif %}>
+                                        Customer
+                                    </option>
+
+                                    <option value="vendor"
+                                        {% if user.role == "vendor" %}selected{% endif %}>
+                                        Vendor
+                                    </option>
+
+                                    <option value="logistics"
+                                        {% if user.role == "logistics" %}selected{% endif %}>
+                                        Logistics
+                                    </option>
+
+                                    <option value="admin"
+                                        {% if user.role == "admin" %}selected{% endif %}>
+                                        Admin
+                                    </option>
+
+                                </select>
+
+                                <button class="btn btn-sm btn-primary">
+                                    Save
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                        <!-- ACTION (ACTIVATE / DEACTIVATE) -->
+                        <td>
+
+                            <form method="POST"
+                                  action="{% url 'toggle_user_status' user.id %}">
+
+                                {% csrf_token %}
+
+                                {% if user.is_active %}
+
+                                    <button class="btn btn-sm btn-danger">
+                                        Deactivate
+                                    </button>
+
+                                {% else %}
+
+                                    <button class="btn btn-sm btn-success">
+                                        Activate
+                                    </button>
+
+                                {% endif %}
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="6" class="text-center py-4 text-muted">
+                            No users found
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
